@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AR Kunstwerk</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.2.1/aframe/build/aframe-ar.js"></script>
+    <style>
+      body { margin: 0; overflow: hidden; font-family: sans-serif; }
+      .hint { position: absolute; top: 10px; width: 100%; text-align: center; color: white; background: rgba(0,0,0,0.5); padding: 5px; font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="hint">Halte die Kamera auf den Marker, um das 3D-Modell zu sehen. Tippe auf den Button unten für AR (iPhone).</div>
+
+    <a-scene embedded arjs>
+      <a-marker preset="hiro">
+        <a-entity gltf-model="model.glb" scale="0.2 0.2 0.2" rotation="0 180 0"></a-entity>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- Fallback-Button für AR Quick Look (iOS) -->
+    <p style="position:absolute;bottom:10px;width:100%;text-align:center;">
+      <a rel="ar" href="model.usdz" style="background:#000;color:#fff;padding:10px 20px;text-decoration:none;border-radius:8px;">
+        📱 In AR auf iPhone öffnen
+      </a>
+    </p>
+  </body>
+</html>
